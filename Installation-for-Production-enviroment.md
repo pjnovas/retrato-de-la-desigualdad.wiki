@@ -46,3 +46,36 @@ pm2 startup ubuntu
 * Restart the service with `pm2 restart retrato-de-la-desigualdad`
 
 [More info of PM2](https://github.com/Unitech/pm2)
+
+### Configure NGINX
+
+```bash
+sudo apt-get update
+sudo apt-get install nginx
+sudo vim /etc/nginx/sites-available/default
+```
+
+Replace the content with:
+```bash
+server {
+    listen 80;
+
+    # you can avoid the following line if you have no domain yet
+    server_name your_host;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    location ~ ^/(images/|img/|javascript/|js/|css/|stylesheets/|flash/|media/|static/|robots.txt|humans.txt|favicon.ico) {
+          root /opt/retrato-de-la-desigualdad/public;
+          access_log off;
+          expires max;
+    }
+}
+```
