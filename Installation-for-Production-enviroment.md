@@ -79,3 +79,8 @@ server {
     }
 }
 ```
+
+And restart NGNIX
+```bash
+sudo service nginx restart
+```
